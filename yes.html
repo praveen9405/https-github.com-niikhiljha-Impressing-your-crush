@@ -3,30 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ask Her Out</title>
-
+    <title>Yayy!!</title>
     <link rel="stylesheet" href="./style.css" />
+    <style>
+      #confetti {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1; /* Make sure it's behind the content */
+      }
+      .container {
+        z-index: 2; /* Make sure content is above confetti */
+        position: relative;
+      }
+    </style>
   </head>
   <body>
+    <canvas id="confetti"></canvas>
     <div class="container">
-      <div
-        class="tenor-gif-embed"
-        data-postid="253027946666209433"
-        data-share-method="host"
-        data-aspect-ratio="1.37853"
-        data-width="100%"
-      >
-        <a
-          href="https://tenor.com/view/mochi-cat-mochi-and-goma-goma-and-peach-mochi-mochi-peach-cat-gif-gif-253027946666209433"
-          >Mochi Cat GIF</a
-        >from <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
+      <div class="gif-container">
+        <img src="https://media.tenor.com/z-S_6EbByw0AAAAi/love.gif" alt="love gif" />
       </div>
-      <script
-        type="text/javascript"
-        async
-        src="https://tenor.com/embed.js"
-      ></script>
-      <h1>Hehehehe, I knew it! 😘</h1>
+      <h1 class="header-text">Yayy! See you sooon!</h1>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const myCanvas = document.getElementById('confetti');
+        const myConfetti = confetti.create(myCanvas, {
+            resize: true
+        });
+
+        const duration = 5 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+        function randomInRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        const interval = setInterval(function() {
+            const timeLeft = animationEnd - Date.now();
+
+            if (timeLeft <= 0) {
+                return clearInterval(interval);
+            }
+
+            const particleCount = 50 * (timeLeft / duration);
+            myConfetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+            myConfetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+        }, 250);
+      });
+    </script>
   </body>
 </html>

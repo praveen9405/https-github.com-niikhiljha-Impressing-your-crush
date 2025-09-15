@@ -1,43 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
-  }
-  
-  body {
-    width: 100%;
-    min-height: 100vh;
+}
+
+body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #ffe5e5;
-  }
-  
-  .container {
-    display: flex;
-    flex-direction: column;
+    min-height: 100vh;
+    background: #fcd5ce; /* A soft pink background */
+    font-family: 'Dancing Script', cursive;
+}
+
+.container {
     text-align: center;
-    align-items: center;
-    gap: 20px;
-    max-width: 500px;
-    margin: 20px;
-  }
-  
-  .container .tenor-gif-embed {
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 90%;
+    width: 450px;
+    position: relative; /* For the absolute positioning of the 'No' button */
+}
+
+.gif-container img {
     max-width: 200px;
-  }
-  
-  .container .btn {
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.header-text {
+    font-size: 2.5rem;
+    color: #c9184a; /* A deep pink for the text */
+    margin-bottom: 20px;
+}
+
+.buttons {
     display: flex;
-    gap: 25px;
-  }
-  
-  .btn a {
-    text-decoration: none;
-    color: #111;
-    background: #fff;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.btn {
     padding: 10px 25px;
-    border-radius: 8px;
-    box-shadow: 0.5rem 1rem 3rem hsl(0, 0%, 0%, 0.3);
-  }
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+}
+
+#yes-button {
+    background-color: #ff8fa3; /* A lighter pink for the 'Yes' button */
+    color: white;
+}
+
+#yes-button:hover {
+    background-color: #ff758f;
+    transform: scale(1.05);
+}
+
+#no-button {
+    background-color: #fff;
+    color: #c9184a;
+    border: 2px solid #c9184a;
+}
+
+#no-button:hover {
+    background-color: #c9184a;
+    color: white;
+}
